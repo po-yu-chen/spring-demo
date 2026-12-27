@@ -23,7 +23,18 @@ DB_PASSWORD=你的密碼
 .\mvnw.cmd spring-boot:run
 ```
 
-啟動後服務位於 http://localhost:8080 。目前沒有任何端點，所以開啟首頁會看到 404，這是正常的。
+啟動後服務位於 http://localhost:8080 。首頁沒有內容，會看到 404，這是正常的。
+
+## API
+
+| API | 用途 | 請求內容 |
+|---|---|---|
+| `POST /surveys` | 建立問卷 | `title`、`questions` |
+| `GET /surveys/{id}` | 取得題目與目前版本 | |
+| `PUT /surveys/{id}` | 發布新版，直接覆蓋舊題目 | `version`、`title`、`questions` |
+| `POST /surveys/{id}/responses` | 提交答案 | `version`、`answers` |
+
+`version` 是載入問卷時拿到的版本；與目前版本不符時回傳 409。
 
 ## 測試
 
