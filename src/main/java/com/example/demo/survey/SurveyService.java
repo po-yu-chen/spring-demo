@@ -12,19 +12,19 @@ import tools.jackson.databind.JsonNode;
 @Service
 public class SurveyService {
 
-	private final SurveyRepository surveys;
+	private final SurveyRepository surveyRepository;
 
 	public SurveyService(SurveyRepository surveys) {
-		this.surveys = surveys;
+		this.surveyRepository = surveys;
 	}
 
 	public Survey create(String title, JsonNode questions) {
 		validateSurvey(title, questions);
-		return surveys.insert(title, questions);
+		return surveyRepository.insert(title, questions);
 	}
 
 	public Survey get(long id) {
-		return surveys.findById(id)
+		return surveyRepository.findById(id)
 			.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "找不到問卷 " + id));
 	}
 
@@ -32,7 +32,7 @@ public class SurveyService {
 	public Survey publish(long id, Integer version, String title, JsonNode questions) {
 		require(version != null, "version 為必填");
 		validateSurvey(title, questions);
-		return surveys.update(id, version, title, questions).orElseThrow(() -> versionConflict(get(id)));
+		return surveyRepository.update(id, version, title, questions).orElseThrow(() -> versionConflict(get(id)));
 	}
 
 	/**
@@ -46,7 +46,7 @@ public class SurveyService {
 		if (survey.version() != version) {
 			throw versionConflict(survey);
 		}
-		return surveys.insertResponse(id, version, answers);
+		return surveyRepository.insertResponse(id, version, answers);
 	}
 
 	private static void validateSurvey(String title, JsonNode questions) {
